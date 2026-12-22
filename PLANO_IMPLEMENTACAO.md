@@ -22,3 +22,6 @@ Visão mensal e foco mensal; tarefas por dia específico ou semanais e edição 
 
 ## Ideias futuras
 Backup em JSON, mais exercícios, playlists, timer de sono, temas.
+
+## Vision Boards
+`boards.js`: metadados em `S.boards`, imagens enviadas em IndexedDB (`manifesta-media`, store `f`), máx. 1200px, JPEG 0.8. Imagens por URL exigem internet. Pendente: associar música da semana/mês a um board.

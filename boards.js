@@ -1,6 +1,6 @@
 let cur=null,view=null,editing=false,barm=null,urls={};
 const B=()=>S.boards??=[],board=id=>B().find(b=>b.id===id);
-const PAL={Card:'--card',Pink:'--pink',Lilac:'--lilac',Blush:'--bg'};
+const PAL={Card:'--card',Mint:'--primary',Peach:'--secondary',Soft:'--background'};
 const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('manifesta-media',1);o.onupgradeneeded=()=>o.result.createObjectStore('f');o.onerror=()=>no(o.error);
 o.onsuccess=()=>{const db=o.result,t=db.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>{db.close();ok(r.result)};t.onerror=t.onabort=()=>{db.close();no(t.error)}}});
 async function source(im){if(im.url)return im.url;if(!urls[im.id]){const f=await idb('readonly',s=>s.get(im.id));if(f)urls[im.id]=URL.createObjectURL(f)}return urls[im.id]||''}
@@ -24,7 +24,7 @@ v.innerHTML=`<div class="r">${bb('prev','‹ Previous')}${bb('close','✕ Close'
 function extra(t){const withPics=B().filter(b=>b.images.length);
 if(t===0){const list=[S.weekBoard,S.monthBoard].map(board).filter(Boolean);const show=list.length?[...new Set(list)]:withPics.slice(0,1);return show.length?card(`<h2>Your visual focus</h2><div class="grid">${show.map(tile).join('')}</div>`):''}
 if(t===5)return card(`<h2>My Desired Reality</h2><div class="grid">${withPics.slice(0,2).map(tile).join('')}</div>${bb('go','Open Vision Boards')}`);
-if(t===3&&S.sub.bg)return card(`<p>A board photo is set as your subliminal background.</p>${bb('nobg','Use pastel pink')}`);
+if(t===3&&S.sub.bg)return card(`<p>A board photo is set as your subliminal background.</p>${bb('nobg','Remove background photo')}`);
 return ''}
 
 async function shrink(file){const im=await createImageBitmap(file),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.8))}
